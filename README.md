@@ -10,10 +10,6 @@ Esta es la **Versión B** de una entrega con dos stacks:
 | A | Next.js (App Router) · Tailwind CSS · TypeScript |
 | **B (esta carpeta)** | Laravel 10 · Blade · Stylus · jQuery · Laravel Mix |
 
-Ambas versiones renderizan la misma landing page con los mismos 11 productos ficticios en 4
-categorías. Solo cambia la implementación. Todos los datos de productos son **ficticios** (no hay
-tests reales ni material protegido). Los textos de la interfaz están en italiano.
-
 ---
 
 ## Stack y versiones
@@ -231,41 +227,6 @@ seguridad. Este proyecto define `config.policy.advisories.block` en `false` dent
 `composer.json` para que `composer install` funcione sin flags extra. Es aceptable para un ejercicio
 con datos ficticios y sin usuarios reales; un proyecto en producción debería migrar a Laravel 11 o
 12.
-
-## Despliegue
-
-Funciona en cualquier host PHP que soporte Laravel 10 (hosting compartido con PHP 8.2+, un VPS,
-Laravel Forge, Railway, Render, etc.). El web root debe apuntar a `public/`, hay que ejecutar
-`composer install --no-dev`, y los assets ya están compilados y versionados (si se recompilan, usar
-`npm ci && npm run production`). Las variables de entorno salen de `.env.example`, con los ajustes de
-producción habituales.
-
-### Railway (Railpack, sin Dockerfile)
-
-Railway detecta Laravel y arranca FrankenPHP automáticamente. Este proyecto necesita algunos ajustes
-porque no usa base de datos:
-
-| Variable | Valor | Motivo |
-| --- | --- | --- |
-| `APP_KEY` | `base64:...` | Obligatoria y estable; sin ella la app devuelve 500 |
-| `APP_ENV` | `production` | |
-| `APP_DEBUG` | `false` | Evita exponer stack traces |
-| `APP_URL` | `https://<dominio>` | |
-| `ASSET_URL` | `https://<dominio>` | Evita que `asset()` genere URLs a `localhost` |
-| `LOG_CHANNEL` | `stderr` | Hace visibles los errores en el log de la plataforma |
-| `RAILPACK_SKIP_MIGRATIONS` | `true` | El script de arranque ejecuta `php artisan migrate --force` y este proyecto no tiene base de datos |
-| `PORT` | `8080` | Debe coincidir con el target port del dominio público |
-
-Notas de despliegue:
-
-- Railway **importa `.env.example` completo** como variables del servicio. Hay que corregir los
-  valores de desarrollo (`APP_ENV=local`, `APP_DEBUG=true`, `APP_URL=http://localhost:8000`,
-  `APP_KEY` vacía) antes del primer deploy.
-- Los cambios de variables quedan como **staged changes**: hay que confirmarlos con **Deploy**.
-- El script de arranque de Railpack ejecuta `storage:link` y `php artisan optimize`; no hace falta
-  hacerlo a mano, pero tampoco conviene ejecutar `php artisan optimize` durante el build.
-- No definir `NODE_ENV=production` como variable: haría que `npm install` omita las devDependencies y
-  se rompería el build de Stylus/Mix.
 
 ## Versión A
 
