@@ -6,7 +6,8 @@
     "scripts": {
         "dev": "mix",
         "watch": "mix watch",
-        "production": "mix --production"
+        "production": "mix --production",
+        "build": "mix --production"
     },
     "dependencies": {
         "jquery": "^3.7.1"
