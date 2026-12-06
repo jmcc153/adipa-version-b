@@ -1,0 +1,294 @@
+// ---------------------------------------------------------------------------
+// Hero — mirrors Version A Hero (gradient, glass preview card)
+// ---------------------------------------------------------------------------
+
+.c-hero
+    position: relative
+    overflow: hidden
+    background-image: linear-gradient(to bottom right, #0A2A52 0%, $primary 50%, #1B6BB0 100%)
+    color: $white
+
+// Version A (Tailwind v4) interpolates the hero gradient in oklab when
+// supported. Stylus cannot parse `in lab`, so emit the exact rule as raw CSS.
+@css {
+    @supports (background-image: linear-gradient(in lab, red, red)) {
+        .c-hero {
+            background-image: linear-gradient(to bottom right in oklab, #0a2a52 0%, #1b4f8a 50%, #1b6bb0 100%);
+        }
+    }
+}
+
+.c-hero__decor
+    position: absolute
+    inset: 0
+    pointer-events: none
+
+.c-hero__glow
+    position: absolute
+    border-radius: 50%
+    filter: blur(64px)
+
+.c-hero__glow--one
+    top: -6rem
+    left: -6rem
+    width: 18rem
+    height: 18rem
+    background-color: rgba($accent, .3)
+
+.c-hero__glow--two
+    right: 0
+    bottom: -8rem
+    width: 24rem
+    height: 24rem
+    background-color: rgba(56, 189, 248, .2)
+
+.c-hero__dots
+    position: absolute
+    inset: 0
+    opacity: .07
+    background-image: linear-gradient(111deg, $primary 0%, $ink 48%, $accent 100%)
+    background-size: 28px 28px
+
+.c-hero__inner
+    position: relative
+    display: grid
+    gap: 3rem
+    padding-top: 5rem
+    padding-bottom: 5rem
+
+    @media (min-width: 1024px)
+        grid-template-columns: 1.05fr .95fr
+        align-items: center
+        padding-top: 7rem
+        padding-bottom: 7rem
+
+.c-hero__content
+    min-width: 0
+
+.c-hero__badge
+    display: inline-flex
+    align-items: center
+    gap: .5rem
+    padding: .375rem 1rem
+    border: 1px solid rgba(255, 255, 255, .15)
+    border-radius: $radius-pill
+    background-color: rgba(255, 255, 255, .1)
+    color: $secondary
+    font-size: .75rem
+    font-weight: 600
+    letter-spacing: .025em
+    text-transform: uppercase
+
+.c-hero__badge-icon
+    width: 1rem
+    height: 1rem
+    color: $secondary
+
+.c-hero__title
+    max-width: 42rem
+    margin-top: 1.5rem
+    font-size: 2.25rem
+    font-weight: 800
+    line-height: 1.05
+    letter-spacing: -.02em
+
+    @media (min-width: 640px)
+        font-size: 3rem
+
+    @media (min-width: 1024px)
+        font-size: 3.75rem
+
+.c-hero__lead
+    max-width: 42rem
+    margin-top: 1rem
+    color: $blue-100
+    font-size: 1rem
+    line-height: 1.7
+
+    @media (min-width: 640px)
+        font-size: 1.125rem
+
+.c-hero__actions
+    display: flex
+    flex-wrap: wrap
+    align-items: center
+    gap: .75rem
+    margin-top: 2.25rem
+
+.c-hero .c-button:focus-visible
+    outline-color: $white
+
+.c-hero__stats
+    display: grid
+    grid-template-columns: repeat(3, minmax(0, 1fr))
+    gap: 1rem
+    max-width: 28rem
+    margin-top: 2.5rem
+    padding-top: 1.5rem
+    border-top: 1px solid rgba(255, 255, 255, .15)
+
+.c-hero__stat-value
+    color: $white
+    font-size: 1.5rem
+    font-weight: 800
+
+.c-hero__stat-label
+    margin-top: .25rem
+    color: $blue-100
+    font-size: .75rem
+    font-weight: 400
+    line-height: 1.35
+
+// ---------------------------------------------------------------------------
+// Hero preview card (glass)
+// ---------------------------------------------------------------------------
+
+.c-hero__preview
+    position: relative
+    width: 100%
+    max-width: 28rem
+    margin-left: auto
+    margin-right: auto
+
+    @media (min-width: 1024px)
+        margin-right: 0
+
+.c-hero__preview-glow
+    position: absolute
+    inset: -1.5rem
+    border-radius: 50%
+    background-color: rgba($accent, .3)
+    filter: blur(64px)
+
+.c-hero__preview-card
+    position: relative
+    padding: 1.5rem
+    border: 1px solid rgba(255, 255, 255, .15)
+    border-radius: $radius-panel
+    background-color: rgba(255, 255, 255, .05)
+    box-shadow: $shadow-2xl
+    backdrop-filter: blur(4px)
+    -webkit-backdrop-filter: blur(4px)
+
+    @media (min-width: 640px)
+        padding: 2rem
+
+.c-hero__preview-inner
+    display: block
+
+.c-hero__preview-head
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: .5rem
+
+.c-hero__preview-tag
+    display: inline-flex
+    align-items: center
+    padding: .25rem .75rem
+    border-radius: $radius-pill
+    background-color: rgba(255, 255, 255, .1)
+    color: $secondary
+    font-size: .75rem
+    font-weight: 600
+    letter-spacing: .06em
+    text-transform: uppercase
+
+.c-hero__preview-accredited
+    display: inline-flex
+    align-items: center
+    gap: .375rem
+    color: $secondary
+    font-size: .75rem
+    font-weight: 600
+
+.c-hero__preview-accredited-icon
+    width: 1rem
+    height: 1rem
+
+.c-hero__preview-product
+    display: flex
+    align-items: center
+    gap: .75rem
+    margin-top: 1.5rem
+
+.c-hero__preview-icon
+    display: flex
+    align-items: center
+    justify-content: center
+    flex-shrink: 0
+    width: 3rem
+    height: 3rem
+    border-radius: $radius-card
+    background-color: rgba(255, 255, 255, .1)
+    color: $secondary
+
+.c-hero__preview-icon-svg
+    width: 1.5rem
+    height: 1.5rem
+
+.c-hero__preview-meta
+    min-width: 0
+
+.c-hero__preview-name
+    overflow: hidden
+    color: $white
+    font-size: .9375rem
+    font-weight: 600
+    line-height: 1.25
+    text-overflow: ellipsis
+    white-space: nowrap
+
+.c-hero__preview-author
+    overflow: hidden
+    margin-top: .125rem
+    color: $secondary
+    font-size: .875rem
+    text-overflow: ellipsis
+    white-space: nowrap
+
+.c-hero__preview-price
+    display: flex
+    align-items: flex-end
+    justify-content: space-between
+    gap: .75rem
+    margin-top: 1.5rem
+
+.c-hero__preview-label
+    color: $secondary
+    font-size: .75rem
+    font-weight: 400
+    letter-spacing: .06em
+    text-transform: uppercase
+
+.c-hero__preview-value
+    margin-top: .125rem
+    color: $white
+    font-size: 1.5rem
+    font-weight: 800
+
+.c-hero__preview-discount
+    padding: .25rem .75rem
+    border-radius: $radius-pill
+    background-color: $secondary
+    color: $ink
+    font-size: .875rem
+    font-weight: 700
+
+.c-hero__preview-list
+    display: flex
+    flex-direction: column
+    gap: .5rem
+    margin-top: 1.5rem
+    color: $secondary
+    font-size: .875rem
+
+    li
+        display: flex
+        align-items: center
+        gap: .5rem
+
+.c-hero__preview-check
+    width: 1rem
+    height: 1rem
+    color: $secondary

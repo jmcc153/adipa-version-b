@@ -1,0 +1,93 @@
+// ---------------------------------------------------------------------------
+// Footer — mirrors Version A (primary bar, white links, social pills)
+// ---------------------------------------------------------------------------
+
+.c-footer
+    border-top: 1px solid $ink
+    background-color: $primary
+    padding: .5rem 0
+
+.c-footer__inner
+    display: flex
+    flex-direction: column
+    align-items: flex-start
+    justify-content: space-between
+    gap: .5rem
+    padding-top: 1.5rem
+    padding-bottom: 1.5rem
+
+    @media (min-width: 1024px)
+        flex-direction: row
+        align-items: center
+
+.c-footer__brand
+    color: $white
+    font-size: 1.25rem
+    font-weight: 600
+
+.c-footer__nav
+    display: grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+    grid-template-rows: repeat(2, auto)
+    gap: .5rem
+    width: 100%
+
+    @media (min-width: 1024px)
+        display: flex
+        flex-direction: row
+        justify-content: center
+        gap: 1rem
+        width: auto
+
+.c-footer__nav-link
+    padding: .5rem 1rem
+    border-radius: $radius-card
+    color: $white
+    font-size: .875rem
+    font-weight: 700
+    text-align: center
+    transition: background-color .2s ease, color .2s ease
+
+    &:hover
+        background-color: $white
+        color: $primary
+
+.c-footer__socials
+    display: flex
+    align-items: center
+    gap: .5rem
+
+.c-footer__social
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    width: 2.25rem
+    height: 2.25rem
+    border-radius: $radius-pill
+    background-color: rgba($accent, .2)
+    color: $secondary
+    transition: background-color .2s ease
+
+    &:hover
+        background-color: rgba($accent, .3)
+
+    &:focus-visible
+        outline-color: $white
+
+.c-footer__social-icon
+    width: 1rem
+    height: 1rem
+
+.c-footer__divider
+    margin: 0 0 1rem
+    border: 0
+    border-top: 1px solid rgba($secondary, .3)
+
+.c-footer__copy
+    padding: 0 1rem
+    color: $secondary
+    font-size: .875rem
+    text-align: center
+
+.c-footer__copy + .c-footer__copy
+    margin-top: .25rem

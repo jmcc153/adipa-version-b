@@ -1,0 +1,182 @@
+// ---------------------------------------------------------------------------
+// Cart drawer — mirrors Version A CartDrawer (client-side, no backend)
+// ---------------------------------------------------------------------------
+
+.c-cart-overlay
+    position: fixed
+    inset: 0
+    z-index: 50
+    background-color: rgba($ink, .4)
+
+.c-cart
+    position: fixed
+    top: 0
+    bottom: 0
+    right: 0
+    z-index: 50
+    display: flex
+    flex-direction: column
+    width: 20rem
+    max-width: 90vw
+    background-color: $secondary
+    box-shadow: $shadow-2xl
+    outline: none
+
+.c-cart__header
+    display: flex
+    align-items: center
+    justify-content: space-between
+    padding: 1rem 1.25rem
+    border-bottom: 1px solid rgba($ink, .1)
+
+.c-cart__title
+    color: $ink
+    font-size: 1.125rem
+    font-weight: 600
+
+.c-cart__count
+    color: rgba($ink, .7)
+    font-size: .875rem
+    font-weight: 400
+
+.c-cart__close
+    display: inline-flex
+    align-items: center
+    justify-content: center
+    width: 2.25rem
+    height: 2.25rem
+    border: 0
+    border-radius: $radius-tile
+    background-color: transparent
+    color: $ink
+    transition: background-color .2s ease
+
+    &:hover
+        background-color: rgba($ink, .1)
+
+.c-cart__close-icon
+    width: 1.25rem
+    height: 1.25rem
+
+.c-cart__body
+    flex: 1
+    overflow-y: auto
+    padding: 1rem 1.25rem
+
+.c-cart__empty
+    color: rgba($ink, .7)
+    font-size: .875rem
+
+.c-cart__list
+    display: flex
+    flex-direction: column
+    gap: 1.25rem
+
+.c-cart__item
+    display: flex
+    flex-direction: column
+    gap: .5rem
+
+.c-cart__item-top
+    display: flex
+    align-items: flex-start
+    justify-content: space-between
+    gap: .5rem
+
+.c-cart__item-name
+    color: $ink
+    font-size: .875rem
+    font-weight: 600
+
+.c-cart__item-remove
+    display: flex
+    align-items: center
+    justify-content: center
+    flex-shrink: 0
+    width: 1.75rem
+    height: 1.75rem
+    border: 0
+    border-radius: $radius-control
+    background-color: transparent
+    color: rgba($ink, .7)
+    transition: background-color .2s ease, color .2s ease
+
+    &:hover
+        background-color: #FEF2F2
+        color: $red-600
+
+.c-cart__icon
+    width: 1rem
+    height: 1rem
+
+.c-cart__item-price
+    color: rgba($ink, .7)
+    font-size: .75rem
+
+.c-cart__item-controls
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: .5rem
+
+.c-cart__stepper
+    display: flex
+    align-items: center
+    overflow: hidden
+    border: 1px solid rgba($ink, .15)
+    border-radius: $radius-control
+
+.c-cart__step
+    display: flex
+    align-items: center
+    justify-content: center
+    width: 1.75rem
+    height: 1.75rem
+    border: 0
+    background-color: transparent
+    color: $ink
+    transition: background-color .2s ease
+
+    &:hover
+        background-color: rgba($ink, .05)
+
+.c-cart__qty
+    width: 2rem
+    text-align: center
+    color: $ink
+    font-size: .875rem
+    font-weight: 600
+
+.c-cart__line-total
+    color: $primary
+    font-size: .875rem
+    font-weight: 700
+
+.c-cart__footer
+    padding: 1rem 1.25rem
+    border-top: 1px solid rgba($ink, .1)
+
+.c-cart__total-row
+    display: flex
+    align-items: center
+    justify-content: space-between
+    color: $ink
+    font-size: .875rem
+    font-weight: 600
+
+.c-cart__total
+    color: $primary
+    font-size: 1.125rem
+    font-weight: 800
+
+.c-cart__checkout
+    margin-top: 1rem
+
+.c-cart__note
+    margin-top: .5rem
+    color: rgba($ink, .7)
+    font-size: .75rem
+    text-align: center
+
+body.c-cart-lock
+    overflow: hidden
